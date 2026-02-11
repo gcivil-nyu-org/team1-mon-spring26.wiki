@@ -4,7 +4,7 @@ C4Context
 
     Person(user, "User", "Residents, Students, Commuters, and Drivers. Uses the app to find, filter, and update amenity status.")
     Person(admin, "Administrator", "Platform moderator. Manages amenities, content moderation, and system configuration.<BR>")
-    Person(owner, "Amenity Owner", "Business owners or city entities. Manages official data and claims listings.<BR>")
+    Person(owner, "Amenity Owner", "Business owners or city entities. Manages official data and claims listings.<BR><BR>")
 
     System(system, "Amenity Tracking System", "The core platform providing map interfaces, real-time reliability scores, chat, and reviews.")
 
