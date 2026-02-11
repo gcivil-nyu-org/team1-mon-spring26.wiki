@@ -39,7 +39,7 @@ graph LR
     %% RELATIONSHIPS
     %% ---------------------------------------------------------
     %% User -> System
-    User <-->|Views Ratings/Updates Status, Chats| System
+    User <-->|Views Ratings / Updates Status, Chats| System
     Admin -->|Moderates Content| System
     Owner <-->|Claims Listings| System
 
