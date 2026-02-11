@@ -25,6 +25,7 @@ Accounts are pseudonymous to protect user privacy while enabling rating and revi
 - As a user, I want my ratings, reviews, and photos to be linked to my profile.
 - As a user, I want to view my contribution history (reviews, ratings, photos).
 - As a user, I want to edit or delete my previous reviews.
+- As a user, I want to view and manage the amenities saved in my account.
 - As a user, I want to delete my account so that I can remove my profile and associated data from the platform.
 
 
