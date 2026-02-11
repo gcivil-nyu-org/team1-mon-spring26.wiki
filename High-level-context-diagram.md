@@ -1,31 +1,32 @@
 ```mermaid
-graph TD
-    %% Styling
-    classDef system fill:#2d3436,stroke:#fff,stroke-width:2px,color:#fff;
-    classDef person fill:#0984e3,stroke:#fff,stroke-width:2px,color:#fff;
-    classDef external fill:#b2bec3,stroke:#636e72,stroke-width:1px,stroke-dasharray: 5 5,color:#2d3436;
+C4Context
+title High-Level System Context Diagram for Amenity Tracking App
 
-    %% Nodes
-    User(("NYC Resident<br/>or Visitor")):::person
-    
-    subgraph "NYC Essentials Now System"
-        App["NYC Essentials Now<br/>Mobile App & Backend"]:::system
-    end
+%% Defines the Actors (People)
+Person(user, "User", "Consolidated role: Residents, Students, Commuters, & Drivers. They consume data and crowdsource status updates.")
+Person(owner, "Amenity Owner", "Business or entity responsible for a specific amenity location.")
+Person(admin, "Administrator", "Manages platform integrity, user accounts, and moderation.")
 
-    subgraph "External Data Sources & APIs"
-        MTA["MTA GTFS Realtime API<br/>(Subway & Bus Status)"]:::external
-        OpenData["NYC Open Data / 311<br/>(Parking, Trash, Noise)"]:::external
-        Weather["Weather API<br/>(Hyperlocal Forecasts)"]:::external
-        Maps["Mapbox / Google Maps<br/>(Geocoding & Navigation)"]:::external
-        Auth["Identity Provider<br/>(Auth0 / Google / Apple)"]:::external
-    end
+%% Defines External Systems
+System_Ext(mapApi, "Mapping & Routing Service", "External provider (e.g., Google Maps, Mapbox) for map visualization, geocoding, and directions.")
+System_Ext(authApi, "Authentication Provider", "External service (e.g., Auth0, Firebase) for secure sign-up and login.")
+System_Ext(openData, "Public Data Portals", "External city/government APIs used to seed base data for public amenities (e.g., park restrooms).")
 
-    %% Relationships
-    User -- "Checks transit, ASP status,<br/>reports issues" --> App
-    App -- "Sends Push Notifications<br/>(Delays, Emergencies)" --> User
+%% Defines the Core System
+System(theApp, "Amenity Scout App", "The core platform allowing users to locate, filter, review, and check the real-time reliability of amenities.")
 
-    App -- "Fetches live train times<br/>& service alerts" --> MTA
-    App -- "Fetches Alternate Side Parking<br/>& 311 Service Requests" --> OpenData
-    App -- "Fetches precipitation<br/>& severe weather alerts" --> Weather
-    App -- "Resolves user location<br/>& routes" --> Maps
-    App -- "Authenticates user" --> Auth
+%% Relationships (User to System)
+Rel(user, theApp, "Searches maps, views reliability scores, saves routes, posts reviews, and updates real-time status.")
+Rel(theApp, user, "Delivers filtered map views, routing options, and amenity details.")
+
+%% Relationships (Other Actors to System)
+Rel(owner, theApp, "Claims listings, updates official hours/details, responds to feedback.")
+Rel(admin, theApp, "Moderates user content/reviews, manages users, configures system parameters.")
+
+%% Relationships (System to External)
+Rel(theApp, mapApi, "Requests map tiles, coordinates, and multi-stop routing data.")
+Rel(theApp, authApi, "Delegates credential validation and session management.")
+Rel(theApp, openData, "Ingests base datasets to populate initial amenity locations.")
+
+%% Adjust layout to match reference style better
+UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")
