@@ -41,7 +41,7 @@ graph LR
     %% User -> System
     User <-->|Views Ratings / Updates Status, Chats| System
     Admin -->|Moderates Content| System
-    Owner <-->|Claims Listings| System
+    Owner <-->|Claims Listings, Updates Availability| System
 
     %% System -> APIs
     System -->|Fetches Tiles| Map
