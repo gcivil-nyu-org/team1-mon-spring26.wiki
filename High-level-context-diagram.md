@@ -1,31 +1,62 @@
 ```mermaid
-C4Context
-    title System Context Diagram for Amenity Tracking App
+graph LR
+    %% ---------------------------------------------------------
+    %% LEFT SIDE: ACTORS (Stacked Vertically)
+    %% ---------------------------------------------------------
+    subgraph Users_Group [ ]
+        direction TB
+        User(<b>User</b><br/>Residents, Students, Commuters)
+        Admin(<b>Administrator</b><br/>Moderator)
+        Owner(<b>Amenity Owner</b><br/>Business/City Entity)
+    end
 
-    %% Left Side: Actors
-    Person(user, "User", "Residents, Students, Commuters, and Drivers.")
-    Person(admin, "Administrator", "Platform moderator.")
-    Person(owner, "Amenity Owner", "Business owners or city entities.")
+    %% ---------------------------------------------------------
+    %% RIGHT SIDE: SYSTEM & APIS
+    %% ---------------------------------------------------------
+    subgraph System_Context [ ]
+        direction TB
+        
+        %% The System (Top Right)
+        System((<b>Amenity Scout System</b><br/>Core Platform))
 
-    %% Right Side: The System
-    System(system, "Amenity Scout System", "Core platform for map-based amenity tracking and reliability scores.")
+        %% The APIs (Bottom Right - "2 on top, 1 on bottom")
+        subgraph APIs [External Services]
+            direction TB
+            
+            %% Row 1: Map and Data
+            subgraph API_Row1 [ ]
+                direction LR
+                Map[<b>Mapping API</b><br/>Google/Mapbox]
+                Data[<b>Open Data</b><br/>Public Datasets]
+            end
+            
+            %% Row 2: Auth (Centered below)
+            Auth[<b>Auth Provider</b><br/>Social Login]
+        end
+    end
 
-    %% Right Side: External APIs
-    System_Ext(mapApi, "Mapping API", "Map tiles and routing.")
-    System_Ext(openData, "Open Data Portals", "Public amenity datasets.")
-    System_Ext(auth, "Auth Provider", "Social Login (Google/Apple).")
+    %% ---------------------------------------------------------
+    %% RELATIONSHIPS
+    %% ---------------------------------------------------------
+    %% User -> System
+    User <-->|Views Ratings/Updates Status| System
+    Admin -->|Moderates Content| System
+    Owner <-->|Claims Listings| System
 
-    %% Relationships: User to System
-    Rel_R(user, system, "Views ratings and updates status")
-    Rel_R(admin, system, "<br/>Moderates content")
-    Rel_R(owner, system, "<br/><br/><br/>Claims listings")
+    %% System -> APIs
+    System -->|Fetches Tiles| Map
+    System -->|Ingests| Data
+    System -->|Authenticates| Auth
 
-    %% Relationships: System to APIs
-    %% Using Rel_D for the first two to keep them in a row directly under
-    Rel_D(system, mapApi, "Fetches tiles")
-    Rel_D(system, openData, "Ingests datasets")
-    
-    %% Using a specific relationship to pull Auth further down and right
-    Rel_D(system, auth, "Authenticates via Social SSO")
+    %% ---------------------------------------------------------
+    %% STYLING (Mimicking C4 Colors)
+    %% ---------------------------------------------------------
+    classDef person fill:#08427b,stroke:#052e56,color:white;
+    classDef system fill:#1168bd,stroke:#0b4884,color:white;
+    classDef ext fill:#999999,stroke:#6b6b6b,color:white;
+    classDef container fill:none,stroke:none;
 
-    UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="1")
+    class User,Admin,Owner person;
+    class System system;
+    class Map,Data,Auth ext;
+    class Users_Group,System_Context,APIs,API_Row1 container;
