@@ -17,7 +17,7 @@ graph LR
         direction TB
         
         %% The System (Top Right)
-        System((<b>Amenity Scout System</b><br/>Core Platform))
+        System((<b>NYC Essentials Now - Amenity Locator</b><br/>Core Platform))
 
         %% The APIs (Bottom Right - "2 on top, 1 on bottom")
         subgraph APIs [External Services]
