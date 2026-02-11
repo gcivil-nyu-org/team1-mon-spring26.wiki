@@ -1,3 +1,4 @@
+```mermaid
 graph TD
     %% Styling
     classDef system fill:#2d3436,stroke:#fff,stroke-width:2px,color:#fff;
