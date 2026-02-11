@@ -1,23 +1,35 @@
 ```mermaid
 C4Context
-    title High Level System Context Diagram for NYC Essentials Now
+    title System Context Diagram for Amenity Tracking App
 
-    Person(user, "User", "Residents, Students, Commuters, and Drivers. Uses the app to find, filter, and update amenity status.")
-    Person(admin, "Administrator", "Platform moderator. Manages amenities, content moderation, and system configuration.<BR>")
-    Person(owner, "Amenity Owner", "Business owners or city entities. Manages official data and claims listings.<BR><BR>")
-
+    %% Central System
     System(system, "Amenity Tracking System", "The core platform providing map interfaces, real-time reliability scores, chat, and reviews.")
 
-    System_Ext(mapApi, "Mapping API", "External service (e.g., Google Maps/Mapbox) for map tiles, geocoding, and routing.")
-    System_Ext(auth, "Auth Provider", "Internal and/or External identity service (e.g., Social Login/Oauth2/OIDC) for secure authentication.")
-    System_Ext(openData, "Open Data Portals", "External sources (e.g., NYC OpenData) providing initial amenity locations.")
+    %% Left Side: Users
+    Person(user, "User", "Residents, Students, Commuters, and Drivers.")
 
-    Rel(user, system, "Views amenities, posts reviews, updates status, and saves routes")
-    Rel(admin, system, "Moderates reviews, manages amenities, and oversees data integrity")
-    Rel(owner, system, "Claims listings and updates official hours/details")
+    %% Top Side: Management
+    Person(admin, "Administrator", "Platform moderator.")
+    Person(owner, "Amenity Owner", "Business owners or city entities.")
 
-    Rel_R(system, mapApi, "Fetches map tiles and calculates routes")
-    Rel_D(system, auth, "Authenticates users and manages sessions")
-    Rel_L(system, openData, "Ingests public amenity datasets")
+    %% Right Side: External Data/Maps
+    System_Ext(mapApi, "Mapping API", "Map tiles, geocoding, and routing.")
+    System_Ext(openData, "Open Data Portals", "Public amenity datasets.")
+
+    %% Bottom Side: Auth
+    System_Ext(auth, "Auth Provider", "Federated Identity (Google/Apple/Social).")
+
+    %% Relationships and Positioning
+    %% Force User to the Left
+    Rel_L(user, system, "Views amenities, posts reviews,<br/>updates status, and saves routes")
+
+    %% Management on Top/Right-leaning
+    Rel(admin, system, "Moderates reviews and manages users<br/>")
+    Rel(owner, system, "<br/><br/>Claims listings and updates details")
+
+    %% External Services
+    Rel_R(system, mapApi, "Fetches map tiles")
+    Rel_R(system, openData, "Ingests datasets")
+    Rel_D(system, auth, "Authenticates users via Social SSO")
 
     UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")
