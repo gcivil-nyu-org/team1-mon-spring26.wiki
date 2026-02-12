@@ -9,6 +9,11 @@ Users can search for nearby amenities through a unified map interface and apply 
 
 Users can also create a pseudonymous account to rate amenities, leave reviews, upload photos, and track their past contributions. Through community feedback, users help improve the reliability and accuracy of the platform over time.
 
+### Student
+
+Students are users who rely on public spaces across New York City for studying, attending virtual classes, and completing coursework outside of home or campus. They often look for reliable public Wi-Fi, quiet or low-noise environments, available seating, and nearby essentials such as restrooms, water fountains, and temperature-controlled spaces.
+Students use the map to search near their current location or around frequently visited areas such as campuses, libraries, and transit hubs. They value detailed, up-to-date information such as Wi-Fi quality, crowd levels, noise conditions, and reliability ratings to avoid wasting time relocating. Because their schedules and study locations vary, they often track useful places they’ve visited and look at recommendations or activity from other users with similar needs.
+
 ### Delivery Driver
 
 Delivery drivers  are users who operate under strict time pressure and need to quickly locate reliable amenities during active routes. They often need bike racks, charging access, public Wi-Fi, and restrooms, and they prefer options that minimize detours and downtime.
@@ -55,3 +60,15 @@ The map interface allows users to visually explore essential public amenities ac
 - As a user, I want each amenity to show its availability (days/times open), so that I can avoid places that are closed.
 - As a user, I want each amenity to show a reliability or rating score, so that I can prioritize better options.
 - As a user, I want to see category-specific icons on the map, so that I can quickly identify the type of amenity.
+
+
+### User Profile
+
+The User Profile allows individuals to personalize their experience and maintain a history of their interactions with amenities on the platform. Users can create and manage a pseudonymous profile that stores their preferred areas, personal needs, and activity history. This information helps the system surface more relevant amenities based on where users spend most of their time and what features matter to them.
+
+Profiles also enable community discovery and learning. Users can view their past visits and identify reliable locations for future use, as well as explore other users’ profiles to discover highly rated or frequently used amenities in their area. By capturing preferences, location patterns, and usage history, the User Profile supports a more tailored and socially informed experience while maintaining user privacy.
+
+- As a user, I want to create and update my profile information (e.g., preferred area, general needs, or usage preferences) so that the system can personalize my experience.
+- As a user, I want to specify details such as my typical locations or needs so that I receive relevant amenity recommendations.
+- As a user, I want to view a history of amenities I’ve visited so I can quickly return to places that worked well for me.
+- As a user, I want to browse other users’ profiles so I can discover amenities they have found useful in my area.
