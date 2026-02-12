@@ -12,6 +12,7 @@ Users can also create a pseudonymous account to rate amenities, leave reviews, u
 ### Student
 
 Students are users who rely on public spaces across New York City for studying, attending virtual classes, and completing coursework outside of home or campus. They often look for reliable public Wi-Fi, quiet or low-noise environments, available seating, and nearby essentials such as restrooms, water fountains, and temperature-controlled spaces.
+
 Students use the map to search near their current location or around frequently visited areas such as campuses, libraries, and transit hubs. They value detailed, up-to-date information such as Wi-Fi quality, crowd levels, noise conditions, and reliability ratings to avoid wasting time relocating. Because their schedules and study locations vary, they often track useful places they’ve visited and look at recommendations or activity from other users with similar needs.
 
 ### Delivery Driver
