@@ -71,6 +71,12 @@ Users can search for nearby amenities through a unified map interface and apply 
 
 Users can also create a pseudonymous account to rate amenities, leave reviews, upload photos, and track their past contributions. Through community feedback, users help improve the reliability and accuracy of the platform over time.
 
+### Resident / Walker
+
+Residents and walkers are users who move around their neighborhood on foot for daily activities like errands, exercise, or walking their dog. They often need nearby restrooms, drinking water, cooling spaces, or public Wi-Fi within a short walking distance. Since they are walking, distance and easy access are very important.
+
+They use the map to check places near their home or along their usual walking routes. They apply filters for amenity type, open hours, and reliability score. They rely on clear and up-to-date information to avoid wasting time. Because they visit the same areas often, they may favorite reliable places and leave ratings or short updates.
+
 ### Student
 
 Students are users who rely on public spaces across New York City for studying, attending virtual classes, and completing coursework outside of home or campus. They often look for reliable public Wi-Fi, quiet or low-noise environments, available seating, and nearby essentials such as restrooms, water fountains, and temperature-controlled spaces.
