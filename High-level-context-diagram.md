@@ -96,6 +96,17 @@ Daily commuters are users who travel through New York City on a regular schedule
 Commuters use the map to search near their current location or along familiar routes and apply filters for amenity type, availability, and reliability score. They depend on accurate, up-to-date information to avoid unnecessary detours and wasted time. Because they pass through the same areas repeatedly, they often favorite reliable amenities for future use.
 
 ## Epics
+### Map Interface
+
+The map interface allows users to visually explore essential public amenities across New York City in a fast and intuitive way. It provides a map-centered experience where users can orient themselves, browse nearby amenities, and quickly assess which locations are available and reliable. The map displays multiple types of essential amenities in a single view, using category-specific icons to help users easily distinguish between restrooms, water fountains, public Wi-Fi, parking racks, and cooling spaces. Availability information and reliability scores are surfaced directly through the map so users can make informed decisions without unnecessary navigation.
+
+- As a user, I want to see a map view with a default starting location, so that I can quickly orient myself.
+- As a user, I want to pan and move the map from the current focus point, so that I can explore nearby areas.
+- As a user, I want to view nearby essential amenities (water fountains, public Wi-Fi, parking racks, cooling spaces, restrooms) on a map, so that I can quickly find what I need.
+- As a user, I want each amenity to show its availability (days/times open), so that I can avoid places that are closed.
+- As a user, I want each amenity to show a reliability or rating score, so that I can prioritize better options.
+- As a user, I want to see category-specific icons on the map, so that I can quickly identify the type of amenity.
+
 ### Account Management
 
 Users can register on our platform by providing an email and password. 
@@ -118,18 +129,6 @@ Accounts are pseudonymous to protect user privacy while enabling rating and revi
 - As a user, I want to filter amenities by availability (days and times), so that I can find options that are open right now.
 - As a user, I want to filter amenities by rating (1–5), so that I can prioritize more reliable locations.
 - As a user, I want to search for amenities by address or point of interest, so that I can explore amenities near a specific place.
-
-### Map Interface
-
-The map interface allows users to visually explore essential public amenities across New York City in a fast and intuitive way. It provides a map-centered experience where users can orient themselves, browse nearby amenities, and quickly assess which locations are available and reliable. The map displays multiple types of essential amenities in a single view, using category-specific icons to help users easily distinguish between restrooms, water fountains, public Wi-Fi, parking racks, and cooling spaces. Availability information and reliability scores are surfaced directly through the map so users can make informed decisions without unnecessary navigation.
-
-- As a user, I want to see a map view with a default starting location, so that I can quickly orient myself.
-- As a user, I want to pan and move the map from the current focus point, so that I can explore nearby areas.
-- As a user, I want to view nearby essential amenities (water fountains, public Wi-Fi, parking racks, cooling spaces, restrooms) on a map, so that I can quickly find what I need.
-- As a user, I want each amenity to show its availability (days/times open), so that I can avoid places that are closed.
-- As a user, I want each amenity to show a reliability or rating score, so that I can prioritize better options.
-- As a user, I want to see category-specific icons on the map, so that I can quickly identify the type of amenity.
-
 
 ### User Profile
 
