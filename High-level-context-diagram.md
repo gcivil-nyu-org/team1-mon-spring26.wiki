@@ -71,6 +71,10 @@ Users can search for nearby amenities through a unified map interface and apply 
 
 Users can also create a pseudonymous account to rate amenities, leave reviews, upload photos, and track their past contributions. Through community feedback, users help improve the reliability and accuracy of the platform over time.
 
+### Administrator
+
+While we aim for the system to be self managed by Users and Amenity Owners, the administrator role may be initially required.  The administrator will remove content flagged as inappropriate, and ban users who abuse the platform or who harass other users.  Eventually we plan to move this functionality to the users at some point in the future, via a "report" or thumbs up/thumbs down for content moderation.
+
 ### Resident / Walker
 
 Residents and walkers are users who move around their neighborhood on foot for daily activities like errands, exercise, or walking their dog. They often need nearby restrooms, drinking water, cooling spaces, or public Wi-Fi within a short walking distance. Since they are walking, distance and easy access are very important.
