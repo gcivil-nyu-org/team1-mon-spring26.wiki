@@ -1,5 +1,6 @@
 This is the High Level Design, where UML diagrams live.
 
+```mermaid
 sequenceDiagram
     actor User
     participant UI as "Web App (Map View)"
@@ -70,4 +71,4 @@ sequenceDiagram
     API-->>UI: JSON detail
     UI->>UI: Format detail panel (availability + rating + category)
     UI-->>User: Show amenity detail popup/panel
-
+```
