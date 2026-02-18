@@ -1,5 +1,7 @@
 This is the High Level Design, where UML diagrams live.
 
+## Navigate the Map & View Amenities
+
 ```mermaid
 sequenceDiagram
     actor User
