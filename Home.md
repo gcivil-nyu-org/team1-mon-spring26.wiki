@@ -2,5 +2,5 @@ Welcome to the NYC Essentials Now wiki.
 
 # Content
 
-## High Level Analysis
-## High Level Diagram
+## [High Level Analysis](url)
+## [High Level Diagram](url)
