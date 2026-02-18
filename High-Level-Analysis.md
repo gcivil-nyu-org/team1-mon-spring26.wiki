@@ -6,7 +6,7 @@ graph LR
     Admin((<b>Admin</b>))
     User((<b>End User</b>))
     Owner((<b>Amenity<br/>Owner</b>))
-    Data((<b>Data<br/>Sources</b>))
+    Data((<b>System</b>))
 
     %% ---------------------------------------------------------
     %% RIGHT SIDE: SYSTEM BOUNDARY
@@ -43,7 +43,7 @@ graph LR
         end
 
         %% --- ROW 5: DATA INGESTION (Bottom) ---
-        subgraph Data_Layer [System]
+        subgraph Data_Layer [Data Ingestion]
             direction TB
             UC_Ingest([Ingest Map & Amenity Data])
         end
