@@ -30,4 +30,3 @@ sequenceDiagram
     DB-->>Server: Hours + Rating + Category
     Server-->>UI: Return detail info
     UI-->>User: Display availability + reliability score
-
