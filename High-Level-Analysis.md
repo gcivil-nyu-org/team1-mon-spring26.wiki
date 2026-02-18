@@ -95,6 +95,10 @@ Users can also create a pseudonymous account to rate amenities, leave reviews, u
 
 While we aim for the system to be self managed by Users and Amenity Owners, the administrator role may be initially required.  The administrator will remove content flagged as inappropriate, and ban users who abuse the platform or who harass other users.  Eventually we plan to move this functionality to the users at some point in the future, via a "report" or thumbs up/thumbs down for content moderation.
 
+### Amenity Owner
+
+While aiming to be self managed, initially the Administrator will need to approve Amenity Owner accounts.  Amenity owners will update amenity availability, post photos of the amenity, and provide high level descriptions for their amenity.  In the future, they will be able to respond to user reviews of the amenity via the reviews interface.
+
 ### Resident / Walker
 
 Residents and walkers are users who move around their neighborhood on foot for daily activities like errands, exercise, or walking their dog. They often need nearby restrooms, drinking water, cooling spaces, or public Wi-Fi within a short walking distance. Since they are walking, distance and easy access are very important.
