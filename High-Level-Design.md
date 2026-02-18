@@ -13,7 +13,7 @@ sequenceDiagram
     User->>UI: Open Map Page
     UI->>Server: Request default map data
     Server->>DB: Query nearby amenities
-    DB-->>Server: Amenity list\n(id, name, category,\nlocation, hours, rating)
+    DB-->>Server: Amenity list(id, name, location)
     Server-->>UI: Return amenity list
     UI-->>User: Display map with markers + icons
 
@@ -28,7 +28,7 @@ sequenceDiagram
     %% View amenity details
     User->>UI: Select Amenity
     UI->>Server: Request amenity details
-    Server->>DB: Retrieve amenity info
-    DB-->>Server: Hours + Rating + Category
+    Server->>DB: Retrieve amenity details
+    DB-->>Server: Amenity detail (hours, rating, category)
     Server-->>UI: Return detail info
-    UI-->>User: Display availability + reliability score
+    UI-->>User: Display amenity details
