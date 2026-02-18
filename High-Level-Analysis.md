@@ -21,7 +21,7 @@ graph LR
         end
 
         %% --- ROW 2: MAP/USER DISCOVERY (User Only) ---
-        subgraph Discovery [Map Interface, Search & Filtering]
+        subgraph Discovery [Map, Search & Filter]
             direction TB
             UC_Search([Search Map & POI])
             UC_Filter([Filter by Type/Reliability])
