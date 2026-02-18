@@ -20,8 +20,8 @@ graph LR
             UC_Mod([Moderate Content & Users])
         end
 
-        %% --- ROW 2: USER DISCOVERY (User Only) ---
-        subgraph Discovery [Search & Discovery]
+        %% --- ROW 2: MAP/USER DISCOVERY (User Only) ---
+        subgraph Discovery [Map Interface]
             direction TB
             UC_Search([Search Map & POI])
             UC_Filter([Filter by Type/Reliability])
@@ -29,7 +29,7 @@ graph LR
         end
 
         %% --- ROW 3: SHARED ACTIONS (User + Owner) ---
-        subgraph Shared [Account & Content]
+        subgraph Shared [Account Management]
             direction TB
             UC_Create([Create Account])
             UC_Upload([Upload Photos])
