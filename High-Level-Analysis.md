@@ -135,12 +135,14 @@ The map interface allows users to visually explore essential public amenities ac
 - As a user, I want each amenity to show a reliability or rating score, so that I can prioritize better options.
 - As a user, I want to see category-specific icons on the map, so that I can quickly identify the type of amenity.
 
-### Account Management
+### Account and Owner Management
 
 Users can register on our platform by providing an email and password. 
 They can log in to access their profile and contributions, reset their password if forgotten, 
 and manage their account information. 
 Accounts are pseudonymous to protect user privacy while enabling rating and review functionality.
+Owners can do the same, limited to entities that they own, with their profiles not being pseudonymous.
+They can also update amenity availability and post photos of their amenity.
 
 - As a user, I want to create an account by providing an email and password so that I can leave ratings and reviews.
 - As a user, I want to log into my account using my email and password.
@@ -151,6 +153,9 @@ Accounts are pseudonymous to protect user privacy while enabling rating and revi
 - As a user, I want to edit or delete my previous reviews.
 - As a user, I want to view and manage the amenities saved in my account.
 - As a user, I want to delete my account so that I can remove my profile and associated data from the platform.
+- As an amenity owner, I want to post photos of my amenity so that people get a positive impression of it.
+- As an amenity owner, I want to edit amenity summary information so that people see accurate and up to date information.
+- As an amenity owner, I want to edit amenity availability so people are not disappointed for visiting the amenity when it's not available.
 
 ### Search and Filtering
 - As a user, I want to filter amenities by type (e.g., restroom, Wi-Fi, water), so that I only see amenities relevant to my needs.
