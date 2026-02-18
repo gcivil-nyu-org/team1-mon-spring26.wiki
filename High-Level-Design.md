@@ -13,8 +13,8 @@ sequenceDiagram
     User->>UI: Open Map Page
     UI->>Server: Request default map data
     Server->>DB: Query nearby amenities
-    DB-->>Server: Amenity list(id, name, location)
-    Server-->>UI: Return amenity list
+    DB-->>Server: Amenity data(id, name, location)
+    Server-->>UI: Return amenity data
     UI-->>User: Display map with markers + icons
 
     %% Pan / Move map
@@ -23,7 +23,7 @@ sequenceDiagram
     Server->>DB: Query amenities in new area
     DB-->>Server: Amenity data
     Server-->>UI: Return updated data
-    UI-->>User: Update map markers
+    UI-->>User: Update map markers + icons
 
     %% View amenity details
     User->>UI: Select Amenity
