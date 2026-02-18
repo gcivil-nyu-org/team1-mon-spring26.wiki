@@ -13,9 +13,9 @@ sequenceDiagram
     User->>UI: Open Map Page
     UI->>Server: Request default map data
     Server->>DB: Query nearby amenities
-    DB-->>Server: Amenity data
-    Server-->>UI: Return amenities
-    UI-->>User: Display map with default location
+    DB-->>Server: Amenity list\n(id, name, category,\nlocation, hours, rating)
+    Server-->>UI: Return amenity list
+    UI-->>User: Display map with markers + icons
 
     %% Pan / Move map
     User->>UI: Pan / Move Map
