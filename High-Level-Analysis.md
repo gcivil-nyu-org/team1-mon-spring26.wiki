@@ -43,7 +43,7 @@ graph LR
         end
 
         %% --- ROW 5: DATA INGESTION (Bottom) ---
-        subgraph Data_Layer [Data Ingestion]
+        subgraph Data_Layer [System]
             direction TB
             UC_Ingest([Ingest Map & Amenity Data])
         end
