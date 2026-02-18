@@ -1,1 +1,6 @@
-Welcome to the team1-mon-spring26 wiki!
+Welcome to the NYC Essentials Now wiki.
+
+# Content
+
+## High Level Analysis
+## High Level Diagram
