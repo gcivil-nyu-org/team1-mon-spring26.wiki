@@ -1,65 +1,85 @@
 ```mermaid
 graph LR
     %% ---------------------------------------------------------
-    %% LEFT SIDE: ACTORS (Stacked Vertically)
+    %% LEFT SIDE: ACTORS (Ordered Top to Bottom)
     %% ---------------------------------------------------------
-    subgraph Users_Group [ ]
-        direction TB
-        User(<b>User</b><br/>Residents, Students, Commuters)
-        Admin(<b>Administrator</b><br/>Moderator)
-        Owner(<b>Amenity Owner</b><br/>Business/City Entity)
-    end
+    Admin((<b>Admin</b>))
+    User((<b>End User</b>))
+    Owner((<b>Amenity<br/>Owner</b>))
+    Data((<b>Data<br/>Sources</b>))
 
     %% ---------------------------------------------------------
-    %% RIGHT SIDE: SYSTEM & APIS
+    %% RIGHT SIDE: SYSTEM BOUNDARY
     %% ---------------------------------------------------------
-    subgraph System_Context [ ]
+    subgraph System [NYC Essentials Now System]
         direction TB
-        
-        %% The System (Top Right)
-        System((<b>NYC Essentials Now - Amenity Locator</b><br/>Core Platform))
 
-        %% The APIs (Bottom Right - "2 on top, 1 on bottom")
-        subgraph APIs [External Services]
+        %% --- ROW 1: ADMIN (Top) ---
+        subgraph Admin_Layer [Admin Functions]
             direction TB
-            
-            %% Row 1: Map and Data
-            subgraph API_Row1 [ ]
-                direction LR
-                Map[<b>Mapping API</b><br/>Google/Mapbox]
-                Data[<b>Open Data</b><br/>Public Datasets]
-            end
-            
-            %% Row 2: Auth (Centered below)
-            Auth[<b>Auth Provider</b><br/>Social Login]
+            UC_Mod([Moderate Content & Users])
+        end
+
+        %% --- ROW 2: USER DISCOVERY (User Only) ---
+        subgraph Discovery [Search & Discovery]
+            direction TB
+            UC_Search([Search Map & POI])
+            UC_Filter([Filter by Type/Reliability])
+            UC_History([View History & Favorites])
+        end
+
+        %% --- ROW 3: SHARED ACTIONS (User + Owner) ---
+        subgraph Shared [Account & Content]
+            direction TB
+            UC_Create([Create Account])
+            UC_Upload([Upload Photos])
+            UC_Rate([Rate & Review])
+        end
+
+        %% --- ROW 4: OWNER MANAGEMENT (Owner Only) ---
+        subgraph Management [Owner Management]
+            direction TB
+            UC_Update([Update Availability])
+        end
+
+        %% --- ROW 5: DATA INGESTION (Bottom) ---
+        subgraph Data_Layer [Data Ingestion]
+            direction TB
+            UC_Ingest([Ingest Map & Amenity Data])
         end
     end
 
     %% ---------------------------------------------------------
-    %% RELATIONSHIPS
+    %% CONNECTIONS (Designed for Zero Crossings)
     %% ---------------------------------------------------------
-    %% User -> System
-    User <-->|Views Ratings / Updates Status, Chats, Creates/Updates Account| System
-    Admin -->|Moderates Content| System
-    Owner <-->|Claims Listings, Updates Availability| System
+    %% 1. Admin (Top)
+    Admin --> UC_Mod
 
-    %% System -> APIs
-    System -->|Fetches Tiles| Map
-    System -->|Ingests| Data
-    System -->|Authenticates| Auth
+    %% 2. User (Connects to Discovery & Shared)
+    User --> UC_Search
+    User --> UC_Filter
+    User --> UC_History
+    User --> UC_Create
+    User --> UC_Upload
+    User --> UC_Rate
+
+    %% 3. Owner (Connects to Shared & Management)
+    Owner --> UC_Create
+    Owner --> UC_Upload
+    Owner --> UC_Update
+    Owner --> UC_Rate
+
+    %% 4. Data Sources (Bottom)
+    Data --> UC_Ingest
 
     %% ---------------------------------------------------------
-    %% STYLING (Mimicking C4 Colors)
+    %% STYLING
     %% ---------------------------------------------------------
-    classDef person fill:#08427b,stroke:#052e56,color:white;
-    classDef system fill:#1168bd,stroke:#0b4884,color:white;
-    classDef ext fill:#999999,stroke:#6b6b6b,color:white;
-    classDef container fill:none,stroke:none;
-
-    class User,Admin,Owner person;
-    class System system;
-    class Map,Data,Auth ext;
-    class Users_Group,System_Context,APIs,API_Row1 container;
+    classDef actorStyle fill:#fff,stroke:#000,stroke-width:2px;
+    classDef ucStyle fill:#fff,stroke:#000,stroke-width:1px,rx:5,ry:5;
+    
+    class Admin,User,Owner,Data actorStyle;
+    class UC_Mod,UC_Search,UC_Filter,UC_History,UC_Create,UC_Upload,UC_Rate,UC_Update,UC_Ingest ucStyle;
 ```
 
 ## User Personas
