@@ -121,8 +121,9 @@ They can also update amenity availability and post photos of their amenity.
 - As a user, I want to search for amenities by address or point of interest, so that I can explore amenities near a specific place.
 
 ### Rate & Review Amenities
-- As a user, I want to rate amenities I've visited so other users are more informed about that amenity.
+- As a user, I want to rate amenities I've visited so other users are more informed about the usability of the amenity.
 - As a user, I want to review amenities so others can see detailed information or experiences using the amenity.
+- As a user, I want to post photos of an amenity, so that others can see the current condition of the amenity.
 - As a user, I want to view reviews of an amenity, so that I can better decide which to utilize.
 - As a user, I want to see a rating/score for each amenity, so that I can choose one good enough for my needs.
 
