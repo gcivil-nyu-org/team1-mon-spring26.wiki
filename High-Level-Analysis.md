@@ -83,7 +83,7 @@ graph LR
 ```
 
 ## User Personas
-### Everyday User
+### End User
 
 In our program, users are residents, students, commuters, and visitors in New York City who want to quickly find essential public amenities such as restrooms, drinking water, public Wi-Fi, cooling spaces, and parking facilities.
 
@@ -98,6 +98,10 @@ While we aim for the system to be self managed by Users and Amenity Owners, the 
 ### Amenity Owner
 
 While aiming to be self managed, initially the Administrator will need to approve Amenity Owner accounts.  Amenity owners will update amenity availability, post photos of the amenity, and provide high level descriptions for their amenity.  In the future, they will be able to respond to user reviews of the amenity via the reviews interface.
+
+### System
+
+The system needs to ingest amenity data and map information in order to be useful to our users.
 
 ### Resident / Walker
 
