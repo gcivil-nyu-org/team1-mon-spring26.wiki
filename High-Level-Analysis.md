@@ -1,89 +1,41 @@
 ```mermaid
 graph LR
-    %% ---------------------------------------------------------
-    %% LEFT SIDE: ACTORS (Ordered Top to Bottom)
-    %% ---------------------------------------------------------
-    Admin((<b>Admin</b>))
-    User((<b>End User</b>))
-    Owner((<b>Amenity<br/>Owner</b>))
-    Data((<b>System</b>))
+    %% Actor Definitions
+    Admin["fa:fa-user Administrator"]
+    User["fa:fa-user User"]
+    Sys["fa:fa-gear System"]
 
-    %% ---------------------------------------------------------
-    %% RIGHT SIDE: SYSTEM BOUNDARY
-    %% ---------------------------------------------------------
-    subgraph System [NYC Essentials Now System]
+    %% System Boundary
+    subgraph Map_Application [NYC Essentials Now]
         direction TB
-
-        %% --- ROW 1: ADMIN (Top) ---
-        subgraph Admin_Layer [Admin Functions]
-            direction TB
-            UC_Mod([Moderate Content & Users])
-        end
-
-        %% --- ROW 2: MAP/USER DISCOVERY (User Only) ---
-        subgraph Discovery [Map, Search & Filter]
-            direction TB
-            UC_Search([Search Map & POI])
-            UC_Filter([Filter by Type/Reliability])
-            UC_History([View History & Favorites])
-        end
-
-        %% --- ROW 3: SHARED ACTIONS (User + Owner) ---
-        subgraph Shared [Account Management]
-            direction TB
-            UC_Create([Create Account])
-            UC_Upload([Upload Photos])
-            UC_Rate([Rate & Review])
-        end
-
-        %% --- ROW 4: OWNER MANAGEMENT (Owner Only) ---
-        subgraph Management [Owner Management]
-            direction TB
-            UC_Update([Update Availability])
-        end
-
-        %% --- ROW 5: DATA INGESTION (Bottom) ---
-        subgraph Data_Layer [Data Ingestion]
-            direction TB
-            UC_Ingest([Ingest Map & Amenity Data])
-        end
+        E3(Manage Account/Profile)
+        E1(Navigate the Map & View Amenities)
+        E2(Search & Filter Amenities)
+        E4(Chat & Communicate)
+        E5(Rate & Review Amenities)
+        E6(Add Amenities Data)
     end
 
-    %% ---------------------------------------------------------
-    %% CONNECTIONS (Designed for Zero Crossings)
-    %% ---------------------------------------------------------
-    %% 1. Admin (Top)
-    Admin --> UC_Mod
-
-    %% 2. User (Connects to Discovery & Shared)
-    User --> UC_Search
-    User --> UC_Filter
-    User --> UC_History
-    User --> UC_Create
-    User --> UC_Upload
-    User --> UC_Rate
-
-    %% 3. Owner (Connects to Shared & Management)
-    Owner --> UC_Create
-    Owner --> UC_Upload
-    Owner --> UC_Update
-    Owner --> UC_Rate
-
-    %% 4. Data Sources (Bottom)
-    Data --> UC_Ingest
-
-    %% ---------------------------------------------------------
-    %% STYLING
-    %% ---------------------------------------------------------
-    classDef actorStyle fill:#fff,stroke:#000,stroke-width:2px;
-    classDef ucStyle fill:#fff,stroke:#000,stroke-width:1px,rx:5,ry:5;
+    %% Relationships
+    Admin --> E3
     
-    class Admin,User,Owner,Data actorStyle;
-    class UC_Mod,UC_Search,UC_Filter,UC_History,UC_Create,UC_Upload,UC_Rate,UC_Update,UC_Ingest ucStyle;
+    User --> E3
+    User --> E1
+    User --> E2
+    User --> E4
+    User --> E5
+
+    Sys --> E6
+
+    %% Styling for consistency
+    classDef actorStyle fill:#fff,stroke:#333,stroke-width:2px,font-weight:bold;
+    class Admin,User,Sys actorStyle;
+    
+    style Map_Application fill:none,stroke:#333,stroke-width:2px;
 ```
 
 ## User Personas
-### End User
+### User
 
 In our program, users are residents, students, commuters, and visitors in New York City who want to quickly find essential public amenities such as restrooms, drinking water, public Wi-Fi, cooling spaces, and parking facilities.
 
@@ -91,17 +43,18 @@ Users can search for nearby amenities through a unified map interface and apply 
 
 Users can also create a pseudonymous account to rate amenities, leave reviews, upload photos, and track their past contributions. Through community feedback, users help improve the reliability and accuracy of the platform over time.
 
+Amenity owners are also users, who can only interact with amenity profiles where they own the amenity.  Amenity owners are optional.
+
 ### Administrator
 
-While we aim for the system to be self managed by Users and Amenity Owners, the administrator role may be initially required.  The administrator will remove content flagged as inappropriate, and ban users who abuse the platform or who harass other users.  Eventually we plan to move this functionality to the users at some point in the future, via a "report" or thumbs up/thumbs down for content moderation.
+While we aim for the system to be self managed by Users and Amenity Owners, the administrator role may be initially required.  The administrator will remove content flagged as inappropriate, and ban users who abuse the platform or who harass other users.  Eventually we plan to move this functionality to the users, via a "report" or thumbs up/thumbs down for content moderation.
 
-### Amenity Owner
-
-While aiming to be self managed, initially the Administrator will need to approve Amenity Owner accounts.  Amenity owners will update amenity availability, post photos of the amenity, and provide high level descriptions for their amenity.  In the future, they will be able to respond to user reviews of the amenity via the reviews interface.
 
 ### System
 
-The system needs to ingest amenity data and map information in order to be useful to our users.  The amenity data will provide information on available amenities, including their GPS coordinates.  The map data will add context to these coordinates, giving users the ability to locate the amenities in person.
+The system needs to ingest amenity data and map information in order to be useful to our users.  The amenity data will provide information on available amenities, including their GPS coordinates.  The map data will add context to these coordinates, giving users the ability to locate the amenities in person.  The map data is located outside the system so is not in the high level diagram.
+
+## The below users are listed to help brainstorm functionality that may be useful to various types of people.
 
 ### Resident / Walker
 
@@ -128,7 +81,7 @@ Daily commuters are users who travel through New York City on a regular schedule
 Commuters use the map to search near their current location or along familiar routes and apply filters for amenity type, availability, and reliability score. They depend on accurate, up-to-date information to avoid unnecessary detours and wasted time. Because they pass through the same areas repeatedly, they often favorite reliable amenities for future use.
 
 ## Epics
-### Map Interface
+### Navigate the Map & View Amenities
 
 The map interface allows users to visually explore essential public amenities across New York City in a fast and intuitive way. It provides a map-centered experience where users can orient themselves, browse nearby amenities, and quickly assess which locations are available and reliable. The map displays multiple types of essential amenities in a single view, using category-specific icons to help users easily distinguish between restrooms, water fountains, public Wi-Fi, parking racks, and cooling spaces. Availability information and reliability scores are surfaced directly through the map so users can make informed decisions without unnecessary navigation.
 
@@ -139,7 +92,7 @@ The map interface allows users to visually explore essential public amenities ac
 - As a user, I want each amenity to show a reliability or rating score, so that I can prioritize better options.
 - As a user, I want to see category-specific icons on the map, so that I can quickly identify the type of amenity.
 
-### Account and Owner Management
+### Manage Account / Profile
 
 Users can register on our platform by providing an email and password. 
 They can log in to access their profile and contributions, reset their password if forgotten, 
@@ -161,19 +114,19 @@ They can also update amenity availability and post photos of their amenity.
 - As an amenity owner, I want to edit amenity summary information so that people see accurate and up to date information.
 - As an amenity owner, I want to edit amenity availability so people are not disappointed for visiting the amenity when it's not available.
 
-### Search and Filtering
+### Search and Filter Amenities
 - As a user, I want to filter amenities by type (e.g., restroom, Wi-Fi, water), so that I only see amenities relevant to my needs.
 - As a user, I want to filter amenities by availability (days and times), so that I can find options that are open right now.
 - As a user, I want to filter amenities by rating (1–5), so that I can prioritize more reliable locations.
 - As a user, I want to search for amenities by address or point of interest, so that I can explore amenities near a specific place.
 
-### User Profile
+### Rate & Review Amenities
+- As a user, I want to rate amenities I've visited so other users are more informed about that amenity.
+- As a user, I want to review amenities so others can see detailed information or experiences using the amenity.
+- As a user, I want to view reviews of an amenity, so that I can better decide which to utilize.
+- As a user, I want to see a rating/score for each amenity, so that I can choose one good enough for my needs.
 
-The User Profile allows individuals to personalize their experience and maintain a history of their interactions with amenities on the platform. Users can create and manage a pseudonymous profile that stores their preferred areas, personal needs, and activity history. This information helps the system surface more relevant amenities based on where users spend most of their time and what features matter to them.
-
-Profiles also enable community discovery and learning. Users can view their past visits and identify reliable locations for future use, as well as explore other users’ profiles to discover highly rated or frequently used amenities in their area. By capturing preferences, location patterns, and usage history, the User Profile supports a more tailored and socially informed experience while maintaining user privacy.
-
-- As a user, I want to create and update my profile information (e.g., preferred area, general needs, or usage preferences) so that the system can personalize my experience.
-- As a user, I want to specify details such as my typical locations or needs so that I receive relevant amenity recommendations.
-- As a user, I want to view a history of amenities I’ve visited so I can quickly return to places that worked well for me.
-- As a user, I want to browse other users’ profiles so I can discover amenities they have found useful in my area.
+### Add Amenities Data
+- As a system, I want data on amenities so I can show users useful information about the amenities including their location.
+- As a system, I want amenity data to be refreshed periodically so that users have up to date information including availability.
+- As a system, I need to retrieve amenity information using APIs so that I can provide an interactive map experience to the user.
