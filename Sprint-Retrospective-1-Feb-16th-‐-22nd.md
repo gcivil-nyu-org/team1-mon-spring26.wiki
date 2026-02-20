@@ -1,4 +1,4 @@
-## Definition of Done: ##
+## Definition of Done ##
 Create “High Level Design” on the team’s repo Wiki. Do it for an epic central to our system.
 
 ## What was good ##
