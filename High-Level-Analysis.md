@@ -101,7 +101,7 @@ While aiming to be self managed, initially the Administrator will need to approv
 
 ### System
 
-The system needs to ingest amenity data and map information in order to be useful to our users.
+The system needs to ingest amenity data and map information in order to be useful to our users.  The amenity data will provide information on available amenities, including their GPS coordinates.  The map data will add context to these coordinates, giving users the ability to locate the amenities in person.
 
 ### Resident / Walker
 
