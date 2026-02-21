@@ -54,7 +54,7 @@ While we aim for the system to be self managed by Users and Amenity Owners, the 
 
 The system needs to ingest amenity data and map information in order to be useful to our users.  The amenity data will provide information on available amenities, including their GPS coordinates.  The map data will add context to these coordinates, giving users the ability to locate the amenities in person.  The map data is located outside the system so is not in the high level diagram.
 
-## The below users are listed to help brainstorm functionality that may be useful to various types of people.
+## The below elaborates on different types of Users, to help determine needed features and data sets.
 
 ### Resident / Walker
 
@@ -119,6 +119,12 @@ They can also update amenity availability and post photos of their amenity.
 - As a user, I want to filter amenities by availability (days and times), so that I can find options that are open right now.
 - As a user, I want to filter amenities by rating (1–5), so that I can prioritize more reliable locations.
 - As a user, I want to search for amenities by address or point of interest, so that I can explore amenities near a specific place.
+
+### Chat & Communicate
+- As a user, I want to blog/interact with other users on amenity reviews, so that we can get missing information about the amenity.
+- As a user, I want to chat with users who recently visited or are visiting the amenity, so I can make a decision on whether to visit.
+- As a user, I want to chat with amenity owners if I have an issue accessing an amenity.
+
 
 ### Rate & Review Amenities
 - As a user, I want to rate amenities I've visited so other users are more informed about the usability of the amenity.
