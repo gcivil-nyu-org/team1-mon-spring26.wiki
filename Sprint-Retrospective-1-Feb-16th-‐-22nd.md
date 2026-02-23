@@ -1,6 +1,5 @@
 ## What was good ##
 - Organized and added all Sprint 1 backlog items into the product backlog.
-- Defined a clear focus for the next sprint.
 - Created the High Level Design diagram for the epic “Navigate the Map & View Amenities.”
 - Added additional user stories to support upcoming work.
 
