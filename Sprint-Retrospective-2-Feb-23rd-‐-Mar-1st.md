@@ -6,6 +6,7 @@
 ## What was bad
 * SSL setup and deployment took longer than expected.
 * Operational hours parsing caused edge-case errors.
+* Not all amenities are loaded yet.
 
 ## Ideas
 * Clean datasets before implementing parsing logic.
@@ -15,3 +16,4 @@
 * Finalize and integrate amenity models.
 * Fix parsing edge cases.
 * Refine map interface (filtering, search, UI polish).
+* Add initial rankings and dynamic ratings for the amenities.
