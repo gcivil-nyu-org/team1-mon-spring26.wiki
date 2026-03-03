@@ -1,4 +1,5 @@
 ## What was good
+* Defined a clear sprint goal.
 * Successfully deployed the working map interface
 * Configured domain and staging environment.
 * Completed first draft of the map interface and added most amenities.
@@ -9,7 +10,7 @@
 * Not all amenities are loaded yet.
 
 ## Ideas
-* Clean datasets before implementing parsing logic.
+* Cleaning and validating datasets earlier would reduce downstream parsing issues.
 * Merge PRs earlier to reduce integration conflicts.
 
 ## TODO next sprint
