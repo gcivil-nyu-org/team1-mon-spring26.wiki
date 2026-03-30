@@ -9,5 +9,4 @@
 - When working on dependent features, team members should communicate more frequently (not necessarily through formal meetings, could be on slack)
 
 ## TODO next sprint
-- Identify a better way to split work across components to reduce merge conflicts  
-- Complete the MVP
+- Complete the MVP and move on to MLP and nice-to-have features.
