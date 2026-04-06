@@ -6,7 +6,6 @@
 - AWS configurations took a long time for notification services
 
 ## Ideas
-- When working on dependent features, team members should communicate more frequently (not necessarily through formal meetings, could be on slack)
 - We can split styles.css
 
 ## TODO next sprint
