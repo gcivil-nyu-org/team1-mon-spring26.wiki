@@ -1,3 +1,5 @@
+Forecasted: 15   Completed: 13
+
 ## What was good
 - We split the html and js files to avoid merge conflicts
 - We made a lot of progress and integrated social features
