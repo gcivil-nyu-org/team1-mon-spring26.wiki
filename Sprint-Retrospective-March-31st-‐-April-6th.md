@@ -1,4 +1,4 @@
-Forecasted: 15   Completed: 13
+Forecasted: 15   Completed: 12
 
 ## What was good
 - We separated the HTML and JavaScript files to reduce merge conflicts, which improved collaboration.
