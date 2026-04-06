@@ -1,5 +1,5 @@
 ## What was good
-- We split the css and js files to avoid merge conflicts
+- We split the html and js files to avoid merge conflicts
 - We made a lot of progress and integrated social features
 
 ## What was bad
