@@ -1,15 +1,14 @@
 Forecasted: 15   Completed: 13
 
 ## What was good
-- We split the html and js files to avoid merge conflicts
-- We made a lot of progress and integrated social features
+- We separated the HTML and JavaScript files to reduce merge conflicts, which improved collaboration.
+- We also made significant progress overall and successfully integrated several social features into the application.
 
 ## What was bad
-- AWS configurations took a long time for notification services
+- AWS configuration for the notification services took longer than expected
 
 ## Ideas
-- We can split styles.css
+- We can further modularize the codebase by splitting the styles.css file to improve maintainability and reduce potential conflicts.
 
 ## TODO next sprint
-- We have achieved the MVP, just need to refine the UI to make it more professional.
-- Add nice-to-have features.
+- We have reached the MVP stage. The focus for the next sprint will be on refining the UI to make it more polished and professional, as well as adding a few nice-to-have features to enhance the overall user experience.
