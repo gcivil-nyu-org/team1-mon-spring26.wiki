@@ -1,4 +1,4 @@
-Forecasted: 11   Completed:
+Forecasted: 11   Completed: 9
 
 ## What was good
 - Wrapping up the MVP
